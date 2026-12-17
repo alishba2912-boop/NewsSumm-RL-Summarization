@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NewsSumm | RL News Summarization</title>
+<style>
+:root {
+  --bg:#0b1120; --panel:#131e31; --text:#edf2fa;
+  --muted:#a5b3c8; --accent:#66d9c2; --line:#29384e;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;line-height:1.7;
+}
+header{
+  padding:22px 8%;display:flex;justify-content:space-between;
+  align-items:center;border-bottom:1px solid var(--line);
+}
+.logo{font-weight:bold;color:var(--accent);font-size:21px}
+nav a{color:var(--muted);text-decoration:none;margin-left:20px;font-size:14px}
+nav a:hover{color:var(--accent)}
+.hero{padding:95px 8% 75px;max-width:1100px}
+.tag{color:var(--accent);font-size:13px;letter-spacing:2px}
+h1{font-size:clamp(38px,6vw,65px);line-height:1.1;margin:18px 0}
+h2{font-size:29px;margin-bottom:12px}
+p{color:var(--muted)}
+.hero p{max-width:720px;font-size:18px}
+.btn{
+ display:inline-block;background:var(--accent);color:#07151b;
+ padding:11px 20px;border-radius:7px;text-decoration:none;
+ font-weight:bold;margin:15px 10px 0 0;
+}
+.btn.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+section{padding:55px 8%;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:25px}
+.card{background:var(--panel);padding:23px;border:1px solid var(--line);border-radius:12px}
+.card h3{color:var(--accent);margin-top:0}
+.metric{font-size:29px;font-weight:bold;color:var(--accent)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:25px}
+.step{background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:9px}
+.arrow{color:var(--accent);font-size:22px}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+td,th{text-align:left;padding:13px;border-bottom:1px solid var(--line)}
+th{color:var(--accent)}
+.note{font-size:13px}
+footer{padding:30px 8%;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:650px){header{align-items:flex-start;gap:12px;flex-direction:column}nav a{margin:0 12px 0 0}.hero{padding-top:65px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">NewsSumm / RL</div>
+ <nav>
+  <a href="#about">About</a>
+  <a href="#method">Methodology</a>
+  <a href="#results">Results</a>
+  <a href="#files">Project Files</a>
+ </nav>
+</header>
+
+<div class="hero">
+ <div class="tag">RESEARCH PROJECT · NATURAL LANGUAGE PROCESSING</div>
+ <h1>Intelligent News<br>Summarization</h1>
+ <p>
+  An abstractive news summarization project combining
+  DistilBART with a Proximal Policy Optimization (PPO)
+  reinforcement-learning approach using the NewsSumm dataset.
+ </p>
+ <a class="btn" href="#about">Explore Project</a>
+ <a class="btn secondary" href="https://github.com/alishba2912-boop/NewsSumm-RL-Summarization">View GitHub Repository</a>
+</div>
+
+<section id="about">
+ <h2>About the Project</h2>
+ <p>
+  The project investigates the use of reinforcement learning
+  to refine generated news summaries. DistilBART serves as the
+  base sequence-to-sequence model, while a PPO-style training
+  approach updates a parameter-efficient LoRA adapter.
+ </p>
+ <div class="grid">
+  <div class="card"><h3>Base Model</h3><p>DistilBART CNN/DailyMail (sshleifer/distilbart-cnn-12-6).</p></div>
+  <div class="card"><h3>RL Algorithm</h3><p>Proximal Policy Optimization (PPO), implemented at sequence level.</p></div>
+  <div class="card"><h3>Dataset</h3><p>NewsSumm, with quality filtering and separate training, validation and test splits.</p></div>
+ </div>
+</section>
+
+<section id="method">
+ <h2>System Architecture</h2>
+ <p>The main processing and learning pipeline:</p>
+ <div class="flow">
+  <div class="step">NewsSumm Dataset</div><span class="arrow">→</span>
+  <div class="step">Preprocessing</div><span class="arrow">→</span>
+  <div class="step">DistilBART</div><span class="arrow">→</span>
+  <div class="step">Generated Summary</div>
+ </div>
+ <div class="flow">
+  <div class="step">Generated Summary + Reference</div><span class="arrow">→</span>
+  <div class="step">Reward Calculation</div><span class="arrow">→</span>
+  <div class="step">PPO Actor and Critic Update</div><span class="arrow">→</span>
+  <div class="step">Updated Adapter</div>
+ </div>
+ <h2 style="margin-top:40px">Methodology</h2>
+ <div class="grid">
+  <div class="card"><h3>1. Input</h3><p>News articles are tokenized and prepared for the summarization model.</p></div>
+  <div class="card"><h3>2. Generation</h3><p>DistilBART generates an abstractive summary using beam search.</p></div>
+  <div class="card"><h3>3. Reward</h3><p>A reward combines ROUGE-1, ROUGE-2 and ROUGE-L with a length penalty.</p></div>
+  <div class="card"><h3>4. Optimization</h3><p>PPO-style clipped policy optimization and a critic loss are used to update the adapter.</p></div>
+ </div>
+ <p class="note">Implementation note: the reported training implementation uses a simplified sequence-level PPO-style update; it does not implement full token-level GAE.</p>
+</section>
+
+<section id="results">
+ <h2>Experimental Results</h2>
+ <p>ROUGE evaluation on 100 held-out test articles.</p>
+ <table>
+  <tr><th>Model</th><th>ROUGE-1</th><th>ROUGE-2</th><th>ROUGE-L</th></tr>
+  <tr><td>Original DistilBART</td><td>0.4413</td><td>0.2421</td><td>0.3299</td></tr>
+  <tr><td>Previous PPO</td><td>0.4432</td><td>0.2455</td><td>0.3325</td></tr>
+  <tr><td>Improved PPO</td><td>0.4426</td><td>0.2429</td><td>0.3369</td></tr>
+ </table>
+ <div class="grid">
+  <div class="card"><div class="metric">+0.0013</div><p>Improved PPO change in ROUGE-1 versus original.</p></div>
+  <div class="card"><div class="metric">+0.0008</div><p>Improved PPO change in ROUGE-2 versus original.</p></div>
+  <div class="card"><div class="metric">+0.0071</div><p>Improved PPO change in ROUGE-L versus original.</p></div>
+ </div>
+ <p class="note">Results are from a 100-example evaluation sample. Improvements are modest; statistical significance and multi-seed evaluation were not established.</p>
+</section>
+
+<section id="files">
+ <h2>Project Files</h2>
+ <p>Explore the code and technical documentation.</p>
+ <div class="grid">
+  <div class="card">
+   <h3>Source Code</h3>
+   <p>Jupyter notebook containing the model and experiment workflow.</p>
+   <a class="btn" href="https://github.com/alishba2912-boop/NewsSumm-RL-Summarization/blob/main/NewsSumm_RL_PPO.ipynb">View Notebook</a>
+  </div>
+  <div class="card">
+   <h3>Technical Report</h3>
+   <p>Project methodology, PPO formulation and experimental comparison.</p>
+   <a class="btn" href="https://github.com/alishba2912-boop/NewsSumm-RL-Summarization">View Repository</a>
+  </div>
+  <div class="card">
+   <h3>Dependencies</h3>
+   <p>Python packages required for the project environment.</p>
+   <a class="btn" href="https://github.com/alishba2912-boop/NewsSumm-RL-Summarization/blob/main/requirements.txt">View Requirements</a>
+  </div>
+ </div>
+ <p class="note">This website presents the research project and its results. Live article-to-summary inference is not hosted on this GitHub Pages website.</p>
+</section>
+
+<footer>
+ NewsSumm | Reinforcement Learning Based News Summarization<br>
+ Academic research project · DistilBART · PPO · NewsSumm Dataset
+</footer>
+</body>
+</html>
