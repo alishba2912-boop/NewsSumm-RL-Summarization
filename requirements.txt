@@ -1,0 +1,13 @@
+transformers
+peft
+accelerate
+datasets
+pandas
+numpy
+openpyxl
+pyarrow
+rouge-score
+nltk
+tqdm
+matplotlib
+scikit-learn
